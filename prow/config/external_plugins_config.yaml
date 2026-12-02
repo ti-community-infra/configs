@@ -842,7 +842,7 @@ cherry-pick:
     label_prefix: needs-cherry-pick-
     picked_label_prefix: type/cherry-pick-for-
     on_conflict: hold
-    fork_owner: "ti-chi-bot"
+    fork_owner: ""
     exclude_labels: *cherryPickerExcludeLabels
 
   - repos:
