@@ -837,12 +837,17 @@ cherry-pick:
     fork_owner: "ti-chi-bot"
     exclude_labels: *cherryPickerExcludeLabelsWithoutLgtm
 
+  # The QA repositories keep the pull request flow in the target repository,
+  # like the QA repositories that do not configure this plugin at all. The
+  # ti-chi-bot fork of test-plan has been idle since 2023, and creating the
+  # cherry-pick pull request right after pushing the branch to it failed with
+  # 422 "not all refs are readable" (PingCAP-QE/test-plan#6070).
   - repos:
       - PingCAP-QE/test-plan
     label_prefix: needs-cherry-pick-
     picked_label_prefix: type/cherry-pick-for-
     on_conflict: hold
-    fork_owner: "ti-chi-bot"
+    fork_owner: ""
     exclude_labels: *cherryPickerExcludeLabels
 
   - repos:
