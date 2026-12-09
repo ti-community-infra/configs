@@ -1080,6 +1080,11 @@ external_plugins:
       endpoint: http://prow-ti-community-label
       events:
         - issue_comment
+    - name: cherry-pick
+      endpoint: http://prow-cherry-pick
+      events:
+        - pull_request
+        - issue_comment
   pingcap/tidb:
     - name: ti-community-autoresponder
       endpoint: http://prow-ti-community-autoresponder
