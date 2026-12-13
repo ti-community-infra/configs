@@ -8,7 +8,6 @@
     - status/LGT2 # old labels
     - status/LGT3 # old labels
     - type/cherry-pick-for-master
-    - type/cherry-pick-for-release-7.5
     - type/cherry-pick-for-release-8.1
     - type/cherry-pick-for-release-8.5
     - type/cherry-pick-for-release-9.0
@@ -24,7 +23,6 @@
     - status/LGT2 # old labels
     - status/LGT3 # old labels
     - type/cherry-pick-for-master
-    - type/cherry-pick-for-release-7.5
     - type/cherry-pick-for-release-8.1
     - type/cherry-pick-for-release-8.5
     - type/cherry-pick-for-release-9.0
@@ -114,7 +112,6 @@ ti-community-label:
       - compatibility-breaker
       - high-performance
       - hptc
-      - needs-cherry-pick-release-7.5
       - needs-cherry-pick-release-8.1
       - needs-cherry-pick-release-8.5
       - needs-cherry-pick-release-nextgen-20251011
@@ -125,14 +122,12 @@ ti-community-label:
       - release-note
       - nextgen
       - wontfix
-      - affects-7.5
       - affects-8.1
       - affects-8.5
       - affects-25.10
       - affects-26.3
       - affects-26.9
       # - affects-{{.ver}}
-      - may-affects-7.5
       - may-affects-8.1
       - may-affects-8.5
       - may-affects-25.10
@@ -163,16 +158,13 @@ ti-community-label:
       - hptc
       - wontfix
       - do-not-merge/cherry-pick-not-approved
-      - needs-cherry-pick-release-7.5
       - needs-cherry-pick-release-8.1
       - needs-cherry-pick-release-8.5
       - needs-cherry-pick-release-9.0-beta.2
       # - needs-cherry-pick-release-{{.ver}}
-      - affects-7.5
       - affects-8.1
       - affects-8.5
       # - affects-{{.ver}}
-      - may-affects-7.5
       - may-affects-8.1
       - may-affects-8.5
       # - may-affects-{{.ver}}
@@ -194,7 +186,6 @@ ti-community-label:
       - impact
       - report
     additional_labels:
-      - "affects-7.5"
       - "affects-8.1"
       - "affects-8.5"
       - "affects-25.10"
@@ -210,14 +201,12 @@ ti-community-label:
       - "fuzz/comp"
       - "fuzz/sqlancer"
       - "good first issue"
-      - "may-affects-7.5"
       - "may-affects-8.1"
       - "may-affects-8.5"
       - "may-affects-25.10"
       - "may-affects-26.3"
       - "may-affects-26.9"
       # - "may-affects-{{.ver}}"
-      - "needs-cherry-pick-release-7.5"
       - "needs-cherry-pick-release-8.1"
       - "needs-cherry-pick-release-8.5"
       - "needs-cherry-pick-release-nextgen-20251011"
@@ -253,7 +242,6 @@ ti-community-label:
       - "Hacktoberfest"
       - "help wanted"
       - "needs-cherry-pick-master"
-      - "needs-cherry-pick-release-7.5"
       - "needs-cherry-pick-release-8.1"
       - "needs-cherry-pick-release-8.5"
       - "needs-cherry-pick-release-9.0-beta.2"
@@ -399,7 +387,6 @@ ti-community-label:
       - report
     additional_labels:
       - MariaDB
-      - affects-7.5
       - affects-8.1
       - affects-8.5
       - affects-26.3
@@ -408,13 +395,11 @@ ti-community-label:
       - bug-from-internal-test
       - bug-from-user
       - duplicate
-      - may-affects-7.5
       - may-affects-8.1
       - may-affects-8.5
       - may-affects-26.3
       - may-affects-26.9
       # - "may-affects-{{.ver}}"
-      - needs-cherry-pick-release-7.5
       - needs-cherry-pick-release-8.1
       - needs-cherry-pick-release-8.5
       - needs-cherry-pick-release-nextgen-202603
@@ -440,7 +425,6 @@ ti-community-label:
       - "invalid"
       - "need-update-ansible"
       - "need-update-docs"
-      - "needs-cherry-pick-release-7.5"
       - "needs-cherry-pick-release-8.1"
       # - "needs-cherry-pick-release-{{.ver}}" # no need update for tidb-binlog anymore
       - "p0"
@@ -472,7 +456,6 @@ ti-community-label:
       - "question"
       - "wontfix"
       - "make-local-great-again"
-      - "needs-cherry-pick-release-7.5"
       - "needs-cherry-pick-release-8.1"
       - "needs-cherry-pick-release-8.5"
       - "needs-cherry-pick-release-nextgen-20251011"
@@ -480,14 +463,12 @@ ti-community-label:
       - "needs-cherry-pick-release-nextgen-202609"
       - "needs-cherry-pick-release-9.0-beta.2"
       # - "needs-cherry-pick-release-{{.ver}}"
-      - "affects-7.5"
       - "affects-8.1"
       - "affects-8.5"
       - "affects-25.10"
       - "affects-26.3"
       - "affects-26.9"
       # - "affects-{{.ver}}"
-      - "may-affects-7.5"
       - "may-affects-8.1"
       - "may-affects-8.5"
       - "may-affects-25.10"
@@ -527,7 +508,6 @@ ti-community-label:
       - "invalid"
       - "later"
       - "minor bug"
-      - "needs-cherry-pick-release-7.5"
       - "needs-cherry-pick-release-8.1"
       - "needs-cherry-pick-release-8.5"
       - "needs-cherry-pick-release-9.0-beta.2"
@@ -641,6 +621,14 @@ ti-community-label-blocker:
       - pingcap-inc
       - PingCAP-QE
     block_labels:
+      - regex: ^(may-)?affects-7\.5$
+        actions:
+          - labeled
+          - unlabeled
+        trusted_users:
+          - ti-chi-bot
+          - ti-chi-bot[bot]
+        message: "You cannot manually add or delete the affects/may-affects version labels, only I and the trusted members have permission to do so."
       - regex: ^(may-)?affects-(6[.][15]|7[.]1)$
         actions:
           - labeled
@@ -1166,8 +1154,7 @@ ti-community-format-checker:
 ti-community-issue-triage:
   - repos:
       - ti-community-infra/test-prod
-    maintain_versions:
-      - "7.5"
+    maintain_versions: []
     wontfix_versions:
       [
         "7.1",
@@ -1195,7 +1182,7 @@ ti-community-issue-triage:
       - pingcap/tidb
       - pingcap/tiflash
       - tikv/pd
-    maintain_versions: ["7.5", "8.1", "8.5", "25.10", "26.3", "26.9"] # Add "{{.ver}}" only for LTS.
+    maintain_versions: ["8.1", "8.5", "25.10", "26.3", "26.9"] # Add "{{.ver}}" only for LTS.
     wontfix_versions: [
         "7.1",
         "7.2",
@@ -1224,7 +1211,7 @@ ti-community-issue-triage:
     status_target_url: "https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/cherrypick-a-pr.html#pass-triage-complete-check"
   - repos:
       - pingcap/tiflow
-    maintain_versions: ["7.5", "8.1", "8.5", "26.3", "26.9"] # Add "{{.ver}}" only for LTS.
+    maintain_versions: ["8.1", "8.5", "26.3", "26.9"] # Add "{{.ver}}" only for LTS.
     wontfix_versions: [
         "7.1",
         "7.2",
@@ -1253,7 +1240,7 @@ ti-community-issue-triage:
   - repos:
       - pingcap/ng-monitoring
       - tikv/tikv
-    maintain_versions: ["7.5", "8.1", "8.5"] # Add "{{.ver}}" only for LTS.
+    maintain_versions: ["8.1", "8.5"] # Add "{{.ver}}" only for LTS.
     wontfix_versions: [
         "7.1",
         "7.2",

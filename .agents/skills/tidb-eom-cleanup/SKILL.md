@@ -1,5 +1,5 @@
 ---
-name: tidb-eol-cleanup
+name: tidb-eom-cleanup
 description: Perform end-of-maintenance (EOM) cleanup for a TiDB LTS version (X.Y) — remove version labels, drop branch protection rules, and update blocker configs across prow configs.
 ---
 
