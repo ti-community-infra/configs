@@ -2,30 +2,30 @@ approve:
   - repos: [tikv]
     lgtm_acts_as_approve: true
     require_self_approval: true
-    commandHelpLink: "https://prow.tidb.net/command-help"
-    pr_process_link: "https://book.prow.tidb.net/#/workflows/pr"
+    commandHelpLink: "https://prow.pingcap.net/command-help"
+    pr_process_link: "https://book.prow.pingcap.net/#/workflows/pr"
   - repos: [pingcap, ti-community-infra, PingCAP-QE, pingcap-inc]
     lgtm_acts_as_approve: true
     require_self_approval: true
-    commandHelpLink: "https://prow.tidb.net/command-help"
-    pr_process_link: "https://book.prow.tidb.net/#/workflows/pr"
+    commandHelpLink: "https://prow.pingcap.net/command-help"
+    pr_process_link: "https://book.prow.pingcap.net/#/workflows/pr"
   - repos: [tidbcloud/cloud-storage-engine, pingcap/ticse]
     lgtm_acts_as_approve: true
     require_self_approval: true
-    commandHelpLink: "https://prow.tidb.net/command-help"
-    pr_process_link: "https://book.prow.tidb.net/#/workflows/pr"
+    commandHelpLink: "https://prow.pingcap.net/command-help"
+    pr_process_link: "https://book.prow.pingcap.net/#/workflows/pr"
   - repos: [pingcap/docs, pingcap/docs-cn, pingcap/docs-tidb-operator]
     lgtm_acts_as_approve: false
     ignore_review_state: true
     require_self_approval: true
-    commandHelpLink: "https://prow.tidb.net/command-help"
-    pr_process_link: "https://book.prow.tidb.net/#/workflows/pr"
+    commandHelpLink: "https://prow.pingcap.net/command-help"
+    pr_process_link: "https://book.prow.pingcap.net/#/workflows/pr"
   - repos: [pingcap/tiup]
     lgtm_acts_as_approve: false
     ignore_review_state: true
     require_self_approval: true
-    commandHelpLink: "https://prow.tidb.net/command-help"
-    pr_process_link: "https://book.prow.tidb.net/#/workflows/pr"
+    commandHelpLink: "https://prow.pingcap.net/command-help"
+    pr_process_link: "https://book.prow.pingcap.net/#/workflows/pr"
 lgtm:
   - repos: [pingcap, tikv, ti-community-infra, PingCAP-QE, pingcap-inc]
     review_acts_as_lgtm: true
@@ -132,7 +132,7 @@ welcome:
       "Welcome @{{.AuthorLogin}}! <br><br>It looks like this is your first PR to
       <a href='https://github.com/{{.Org}}/{{.Repo}}'>{{.Org}}/{{.Repo}}</a> 🎉.
       <br><br>I'm the bot to help you request reviewers, add labels and more,
-      See [available commands](https://prow.tidb.net/command-help). <br><br>We
+      See [available commands](https://prow.pingcap.net/command-help). <br><br>We
       want to make sure your contribution gets all the attention it needs!
       <br><br> <br><br>Thank you, and welcome to {{.Org}}/{{.Repo}}. :smiley:"
 
