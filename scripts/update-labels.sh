@@ -1,23 +1,12 @@
 #!/usr/bin/env bash
 
-echo "Build label_sync..." >&2
+set -euo pipefail
 
-label_sync=$PWD/tools/bin/label_sync
-if [ -f $label_sync ]; then
-  echo 'tool existed.'
-else
-  pushd $(mktemp -d)
-    git clone --depth 1 https://github.com/kubernetes/test-infra.git
-    cd test-infra/label_sync
-    go build -o ${label_sync}
-  popd
-fi
+cd "$(dirname "${BASH_SOURCE[0]}")/../prow/config"
 
 # Generate labels.
-pushd prow/config || exit
-  "$label_sync" \
-    --config=labels.yaml \
-    --action=docs \
-    --docs-template=labels.md.tmpl \
-    --docs-output=labels.md
-popd
+go run k8s.io/test-infra/label_sync@v0.0.0-20261212165217-5973d7b80535 \
+  --config=labels.yaml \
+  --action=docs \
+  --docs-template=labels.md.tmpl \
+  --docs-output=labels.md

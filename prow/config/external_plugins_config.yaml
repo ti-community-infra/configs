@@ -30,9 +30,9 @@
     - type/cherry-pick-for-release-9.0-beta.3
     # - type/cherry-pick-for-release-{{.ver}} # just need add for new LTS version.
 
-tichi_web_url: https://prow.tidb.net/tichi
-pr_process_link: https://book.prow.tidb.net/#/en/workflows/pr
-command_help_link: https://prow.tidb.net/command-help
+tichi_web_url: https://prow.pingcap.net/tichi
+pr_process_link: https://book.prow.pingcap.net/#/en/workflows/pr
+command_help_link: https://prow.pingcap.net/command-help
 
 ti-community-lgtm:
   - repos:
@@ -559,7 +559,7 @@ ti-community-autoresponder:
           - Currently the CI jobs are not prow job style, we need it to notify Jenkins server to run them.
           - If the CI test fails, you just re-trigger the test that failed and the bot will merge the PR for you after the CI passes.
 
-          > If you have any questions about the PR merge process, please refer to [pr process](https://book.prow.tidb.net/#/en/workflows/pr).
+          > If you have any questions about the PR merge process, please refer to [pr process](https://book.prow.pingcap.net/#/en/workflows/pr).
 
   - repos:
       - PingCAP-QE
@@ -1177,7 +1177,7 @@ ti-community-issue-triage:
     may_affects_label_prefix: "may-affects-"
     linked_issue_needs_triage_label: "do-not-merge/needs-triage-completed"
     need_cherry_pick_label_prefix: "needs-cherry-pick-release-"
-    status_target_url: "https://book.prow.tidb.net/#/en/plugins/issue-triage"
+    status_target_url: "https://book.prow.pingcap.net/#/en/plugins/issue-triage"
   - repos:
       - pingcap/tidb
       - pingcap/tiflash
