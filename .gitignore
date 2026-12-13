@@ -12,8 +12,5 @@ Cargo.lock
 # IDEA
 .idea
 
-# Tools bin
-tools/bin
-
 # Mac OS
 .DS_Store

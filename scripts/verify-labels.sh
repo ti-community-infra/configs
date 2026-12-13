@@ -1,30 +1,21 @@
 #!/usr/bin/env bash
 
-echo "Build label_sync..." >&2
-
-# Add -mod=mod flag for go build because the default behavior of go build have changed in go 1.16.
-# Refer: https://github.com/golang/go/issues/44212#issuecomment-776937327
-go build -mod=mod -o tools/bin/label_sync k8s.io/test-infra/label_sync
+set -euo pipefail
 
 echo "Validating labels..." >&2
 
-label_sync=$PWD/tools/bin/label_sync
-
-cd prow/config || exit
+cd "$(dirname "${BASH_SOURCE[0]}")/../prow/config"
+expected=$(mktemp)
+trap 'rm -f "$expected"' EXIT
 
 # Generate expected labels.
-"$label_sync" \
+go run k8s.io/test-infra/label_sync@v0.0.0-20261212165217-5973d7b80535 \
   --config=labels.yaml \
   --action=docs \
   --docs-template=labels.md.tmpl \
-  --docs-output=labels.md.expected
+  --docs-output="$expected"
 
-DIFF=$(diff labels.md labels.md.expected || true)
-if [[ -n "$DIFF" ]]; then
-  echo "< unexpected" >&2
-  echo "> missing" >&2
-  echo "${DIFF}" >&2
-  echo "" >&2
+if ! diff -u labels.md "$expected"; then
   echo "ERROR: labels.md out of date. Fix with scripts/update-labels.sh" >&2
   exit 1
 fi
