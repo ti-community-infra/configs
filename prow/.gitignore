@@ -6,4 +6,3 @@ cluster/hmac-token.yaml
 cluster/gcs-secrets.yaml
 cluster/deployer-secrets.yaml
 cluster/codecov-tokens.yaml
-config/labels.md.expected
