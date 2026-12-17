@@ -347,7 +347,7 @@ branch-protection:
                   - "pull (e2e-examples)"
                   - "license/cla"
                   - "tide"
-                strict: true
+                strict: false
               restrictions: *branch-protection_restrictions
             release-1.6: *tidb-operator-v1-branch-pt
             release-1.5: *tidb-operator-v1-branch-pt
