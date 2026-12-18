@@ -1730,6 +1730,14 @@ tide:
 
       pingcap:
         repos:
+          kvproto:
+            branches:
+              master:
+                # Mirror the checks required by GitHub before Tide attempts a merge.
+                required-contexts:
+                  - golang-test
+                  - rust-test
+                  - license/cla
           tidb-dashboard:
             from-branch-protection: true
             skip-unknown-contexts: true
