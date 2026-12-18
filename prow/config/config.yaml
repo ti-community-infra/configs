@@ -774,20 +774,6 @@ branch-protection:
             release-9.0: *tiflash-scripts-branch-pt
             # release-{{.ver}}: *tiflash-scripts-branch-pt
 
-    tidbcloud:
-      repos:
-        cloud-storage-engine:
-          branches:
-            cloud-engine: &cloud-storage-engine-branch-pt
-              protect: true
-              required_status_checks:
-                contexts:
-                  - "tide"
-                strict: false
-              restrictions: *branch-protection_restrictions
-            release-nextgen-202603: *cloud-storage-engine-branch-pt
-            release-nextgen-202609: *cloud-storage-engine-branch-pt
-
     ti-community-infra:
       repos:
         tichi:
