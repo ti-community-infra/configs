@@ -262,6 +262,7 @@ branch-protection:
               protect: true
               required_status_checks:
                 contexts:
+                  - "license/cla"
                   - "tide"
                 strict: false
               restrictions: *branch-protection_restrictions
@@ -269,6 +270,7 @@ branch-protection:
               protect: true
               required_status_checks:
                 contexts:
+                  - "license/cla"
                   - "tide"
                 strict: false
               restrictions: *branch-protection_restrictions
