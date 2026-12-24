@@ -249,15 +249,31 @@ branch-protection:
       repos:
         ticse:
           branches:
-            cloud-engine: &ticse-branch-pt
+            cloud-engine:
               protect: true
               required_status_checks:
                 contexts:
+                  - "license/cla"
+                  - "tide"
+                  - "check-issue-triage-complete"
+                strict: false
+              restrictions: *branch-protection_restrictions
+            release-nextgen-202603:
+              protect: true
+              required_status_checks:
+                contexts:
+                  - "license/cla"
                   - "tide"
                 strict: false
               restrictions: *branch-protection_restrictions
-            release-nextgen-202603: *ticse-branch-pt
-            release-nextgen-202609: *ticse-branch-pt
+            release-nextgen-202609:
+              protect: true
+              required_status_checks:
+                contexts:
+                  - "license/cla"
+                  - "tide"
+                strict: false
+              restrictions: *branch-protection_restrictions
         community:
           branches:
             master:
