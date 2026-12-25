@@ -858,7 +858,7 @@ ti-community-format-checker:
     required_match_rules:
       - pull_request: true
         title: true
-        regexp: "^.{1,40}: .{1,320}$"
+        regexp: "^.{1,75}: .{1,320}$"
         missing_message: |
           **Notice**: To remove the `do-not-merge/invalid-title` label, please follow title format, for example `pkg [, pkg2, pkg3]: what is changed` or `*: what is changed`.
 
