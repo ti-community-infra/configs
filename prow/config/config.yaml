@@ -256,6 +256,10 @@ branch-protection:
                   - "license/cla"
                   - "tide"
                   - "check-issue-triage-complete"
+                  - "Run rustfmt and clippy"
+                  - "Run unit tests"
+                  - "Run integrations tests"
+                  - "Run random tests"
                 strict: false
               restrictions: *branch-protection_restrictions
             release-nextgen-202603:
