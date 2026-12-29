@@ -952,7 +952,6 @@ plugins:
       - wip
       - assign
       - hold
-      - label
       - approve
       - cherry-pick-approved
       - cherry-pick-unapproved

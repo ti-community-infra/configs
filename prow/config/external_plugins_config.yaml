@@ -477,11 +477,10 @@ ti-community-label:
       # - "may-affects-{{.ver}}"
   - repos:
       - tidbcloud/cloud-storage-engine
-      - pingcap/ticse
     prefixes:
       - severity
       - type
-    additional_labels:
+    additional_labels: &cseAdditionalLabels
       - affects-25.10
       - affects-26.3
       - affects-26.9
@@ -491,6 +490,13 @@ ti-community-label:
       - needs-cherry-pick-release-nextgen-20251011
       - needs-cherry-pick-release-nextgen-202603
       - needs-cherry-pick-release-nextgen-202609
+  - repos:
+      - pingcap/ticse
+    prefixes:
+      - priority
+      - severity
+      - type
+    additional_labels: *cseAdditionalLabels
   - repos:
       - pingcap-inc/tiflash-scripts
     prefixes:
